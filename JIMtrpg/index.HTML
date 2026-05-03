@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>龍與地下城 5E - 標準購點角色卡生成器 | 1級角色 TRPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚔️ D&D 5E 角色創造 ⚔️</h1>
+            <p>標準購點 (27點) · 1級冒險者 · 自動計算屬性調整值</p>
+        </div>
+
+        <div class="form-grid">
+            <!-- 左欄 -->
+            <div class="form-left">
+                <div class="card-panel">
+                    <h2>📜 基本資料</h2>
+                    <div class="field-row">
+                        <label>角色名稱</label>
+                        <input type="text" id="charName" placeholder="例: 伊爾明斯特">
+                    </div>
+                    <div class="field-row">
+                        <label>玩家名稱</label>
+                        <input type="text" id="playerName" placeholder="你的大名">
+                    </div>
+                    <div class="field-row">
+                        <label>種族</label>
+                        <select id="raceSelect">
+                            <option value="人類">人類 (+1 全屬性)</option>
+                            <option value="精靈" selected>精靈 (+2 敏捷, +1 感知)</option>
+                            <option value="高等精靈">高等精靈 (+2 敏捷, +1 智力)</option>
+                            <option value="木精靈">木精靈 (+2 敏捷, +1 感知)</option>
+                            <option value="矮人">矮人 (+2 體質, +1 力量)</option>
+                            <option value="半身人">半身人 (+2 敏捷, +1 魅力)</option>
+                            <option value="龍裔">龍裔 (+2 力量, +1 魅力)</option>
+                            <option value="侏儒">侏儒 (+2 智力, +1 體質)</option>
+                            <option value="半精靈">半精靈 (+2 魅力, +1 力量, +1 敏捷)</option>
+                            <option value="提夫林">提夫林 (+2 魅力, +1 智力)</option>
+                        </select>
+                    </div>
+                    <div class="field-row">
+                        <label>職業</label>
+                        <select id="classSelect">
+                            <option value="野蠻人">野蠻人</option>
+                            <option value="吟遊詩人">吟遊詩人</option>
+                            <option value="牧師">牧師</option>
+                            <option value="德魯伊">德魯伊</option>
+                            <option value="戰士" selected>戰士</option>
+                            <option value="武僧">武僧</option>
+                            <option value="聖騎士">聖騎士</option>
+                            <option value="遊俠">遊俠</option>
+                            <option value="遊蕩者">遊蕩者</option>
+                            <option value="術士">術士</option>
+                            <option value="邪術師">邪術師</option>
+                            <option value="法師">法師</option>
+                        </select>
+                    </div>
+                    <div class="field-row">
+                        <label>背景</label>
+                        <select id="backgroundSelect">
+                            <option value="平民英雄">平民英雄</option>
+                            <option value="貴族">貴族</option>
+                            <option value="罪犯">罪犯</option>
+                            <option value="學者">學者</option>
+                            <option value="士兵">士兵</option>
+                            <option value="流浪兒">流浪兒</option>
+                            <option value="水手">水手</option>
+                            <option value="侍僧">侍僧</option>
+                            <option value="外來者">外來者</option>
+                            <option value="工匠">工匠</option>
+                            <option value="智者">智者</option>
+                            <option value="騙子">騙子</option>
+                        </select>
+                    </div>
+                    <div class="field-row">
+                        <label>陣營</label>
+                        <select id="alignment">
+                            <option value="守序善良">守序善良</option>
+                            <option value="中立善良" selected>中立善良</option>
+                            <option value="混亂善良">混亂善良</option>
+                            <option value="守序中立">守序中立</option>
+                            <option value="絕對中立">絕對中立</option>
+                            <option value="混亂中立">混亂中立</option>
+                            <option value="守序邪惡">守序邪惡</option>
+                            <option value="中立邪惡">中立邪惡</option>
+                            <option value="混亂邪惡">混亂邪惡</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>🎲 屬性購點 (27點)</h2>
+                    <div class="point-buy-info">
+                        <div class="roll-set-container">
+    <button id="rollSetBtn" class="btn-roll-set">🎲 整組重骰 (4d6k3)</button>
+    <span class="roll-hint">※ 使用骰點法時，購點規則暫停適用</span>
+</div>
+                        <span>可用點數：</span>
+                        <strong id="pointsRemaining">27</strong>
+                        <span> / 27</span>
+                    </div>
+                    <div class="stats-grid" id="statsGrid"></div>
+                    <div id="pointBuyWarning" class="warning-msg"></div>
+                    <div class="mod-note">📖 購點花費：8→9(1) | 9→10(1) | 10→11(1) | 11→12(1) | 12→13(1) | 13→14(2) | 14→15(2)</div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>⚡ 戰鬥數值</h2>
+                    <div class="field-row">
+                        <label>生命值上限</label>
+                        <input type="number" id="hpMax" readonly>
+                        <button type="button" id="calcHpBtn" class="small-btn">計算</button>
+                    </div>
+                    <div class="field-row">
+                        <label>當前生命值</label>
+                        <input type="number" id="hpCurrent">
+                    </div>
+                    <div class="field-row">
+                        <label>防禦等級 (AC)</label>
+                        <input type="number" id="ac" value="10" min="0" max="30" readonly>
+                    </div>
+                    <div class="field-row">
+                        <label>速度 (呎)</label>
+                        <input type="text" id="speed" value="30 呎">
+                    </div>
+                    <div class="field-row">
+                        <label>先攻</label>
+                        <input type="text" id="initiative" value="+0" readonly>
+                    </div>
+                    <div class="field-row">
+                        <label>熟練加值</label>
+                        <input type="number" id="proficiency" value="2" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右欄 -->
+            <div class="form-right">
+                <div class="card-panel">
+                    <h2>🛡️ 豁免檢定</h2>
+                    <div class="saves-grid">
+                        <div class="save-item"><label>力量豁免</label><span id="saveStr">+0</span></div>
+                        <div class="save-item"><label>敏捷豁免</label><span id="saveDex">+0</span></div>
+                        <div class="save-item"><label>體質豁免</label><span id="saveCon">+0</span></div>
+                        <div class="save-item"><label>智力豁免</label><span id="saveInt">+0</span></div>
+                        <div class="save-item"><label>感知豁免</label><span id="saveWis">+0</span></div>
+                        <div class="save-item"><label>魅力豁免</label><span id="saveCha">+0</span></div>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>🎯 技能</h2>
+                    <div class="skills-accordion" id="skillsAccordion"></div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>✨ 法術與戲法</h2>
+                    <div class="spell-info" id="spellInfo"></div>
+                    <div id="spellSlotsDisplay" class="spell-slots"></div>
+                    <div class="spell-selector" id="spellSelector"></div>
+                    <div class="selected-spells" id="selectedSpells">
+                        <h3>📖 已準備法術</h3>
+                        <div id="selectedSpellsList">暫無</div>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>🛒 裝備商店</h2>
+                    <div class="gold-display">💰 剩餘金幣：<strong id="goldAmount">120</strong> GP</div>
+                    <div class="shop-container" id="shopContainer"></div>
+                    <div class="shop-cart" id="shopCart">
+                        <h3>🛍️ 購物車</h3>
+                        <div id="cartItems" class="cart-items">暫無物品</div>
+                        <div class="cart-total">總計：<span id="cartTotal">0</span> GP</div>
+                        <button id="confirmPurchaseBtn" class="btn-confirm">✅ 確認購買</button>
+                        <button id="clearCartBtn" class="btn-clear">🗑️ 清空購物車</button>
+                        <button id="resetShopBtn" class="btn-reset-shop">🔄 重置所有購買</button>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>🎒 裝備 & 道具</h2>
+                    <div class="field-row"><label>武器</label><input type="text" id="weapon" placeholder="從商店購買" readonly></div>
+                    <div class="field-row"><label>護甲</label><input type="text" id="armor" placeholder="從商店購買" readonly></div>
+                    <div class="field-row"><label>盾牌</label><input type="text" id="shield" placeholder="從商店購買" readonly></div>
+                    <div class="field-row"><label>道具</label><textarea id="items" rows="2" placeholder="從商店購買的物品" readonly></textarea></div>
+                    <div class="owned-items" id="ownedItemsList"></div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>✨ 施法能力</h2>
+                    <div class="field-row"><label>施法屬性</label><select id="spellAbility"><option value="智力">智力</option><option value="感知">感知</option><option value="魅力" selected>魅力</option></select></div>
+                    <div class="field-row"><label>法術攻擊</label><input type="text" id="spellAttack" readonly></div>
+                    <div class="field-row"><label>法術DC</label><input type="text" id="spellDC" readonly></div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>🏅 專長/特性</h2>
+                    <textarea id="features" rows="2" readonly></textarea>
+                    <div class="mod-note">※ 1級角色通常無專長，若有房規可自行填寫</div>
+                </div>
+
+                <div class="card-panel">
+                    <h2>📖 人物背景</h2>
+                    <textarea id="backstory" rows="2" placeholder="角色故事、動機、外觀..."></textarea>
+                </div>
+
+                <div class="card-panel action-area">
+                    <button id="generateBtn" class="btn-generate">✨ 生成角色卡 ✨</button>
+                    <button id="resetBtn" class="btn-reset">⟳ 重設表單</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <div class="result-header">
+                <h2>📜 英雄檔案 · 角色卡</h2>
+                <button id="copyTextBtn" class="copy-btn">📋 複製文字卡</button>
+            </div>
+            <div id="characterCardDisplay" class="character-card"><div class="placeholder-message">填寫資料後點擊「生成角色卡」</div></div>
+        </div>
+    </div>
+    <script src="spells.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

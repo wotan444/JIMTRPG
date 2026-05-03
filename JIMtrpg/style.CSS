@@ -1,0 +1,747 @@
+/* style.css - D&D 5E 角色卡生成器 - 完整樣式 */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(145deg, #2e241f 0%, #1f1915 100%);
+    font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, 'Times New Roman', serif;
+    margin: 0;
+    padding: 2rem 1rem;
+    color: #f0ede8;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #fef7e0;
+    background-image: radial-gradient(circle at 25% 40%, rgba(210, 180, 140, 0.1) 2%, transparent 2.5%),
+                      radial-gradient(circle at 70% 85%, rgba(160, 120, 80, 0.08) 1.8%, transparent 2%);
+    background-size: 35px 35px, 28px 28px;
+    border-radius: 42px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,200,0.6);
+    padding: 1.8rem 2rem;
+    color: #2c2118;
+    transition: all 0.2s;
+}
+
+.header {
+    text-align: center;
+    border-bottom: 3px double #c29a6b;
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+}
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    text-shadow: 2px 2px 0 #e9d5b5;
+    color: #4a2c1a;
+}
+.header p {
+    font-style: italic;
+    color: #7a5a44;
+    margin-top: 0.5rem;
+}
+
+.form-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.form-left {
+    flex: 1.4;
+    min-width: 300px;
+}
+.form-right {
+    flex: 1;
+    min-width: 400px;
+}
+
+.card-panel {
+    background: #fffaf2;
+    border-radius: 28px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.8rem;
+    border: 1px solid #e7cfae;
+}
+.card-panel h2 {
+    font-size: 1.6rem;
+    border-left: 10px solid #bc8f6b;
+    padding-left: 0.8rem;
+    margin-top: 0;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+    color: #4f2f1a;
+}
+.card-panel h3 {
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+    color: #6b4c30;
+}
+
+.field-row {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+.field-row label {
+    font-weight: 600;
+    width: 100px;
+    font-size: 0.9rem;
+    color: #553b28;
+}
+.field-row input, .field-row select, .field-row textarea {
+    flex: 1;
+    background: #fffef7;
+    border: 1px solid #d4bc94;
+    border-radius: 18px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    transition: 0.2s;
+    outline: none;
+    color: #2c1e12;
+}
+.field-row input:focus, .field-row select:focus, .field-row textarea:focus {
+    border-color: #b57c48;
+    box-shadow: 0 0 0 3px rgba(181, 124, 72, 0.2);
+    background: #ffffff;
+}
+.field-row textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+.field-row input[readonly], .field-row textarea[readonly] {
+    background: #f0e8da;
+    color: #5a4a38;
+    cursor: default;
+}
+
+/* 屬性購點 */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+}
+.stat-item {
+    background: #f6efdf;
+    border-radius: 20px;
+    padding: 0.7rem;
+    border: 1px solid #e2cfae;
+    text-align: center;
+}
+.stat-item label {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #6b4c30;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.stat-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.stat-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #bc8f6b;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.1s;
+}
+.stat-btn:hover {
+    background: #9b6e4a;
+    transform: scale(1.05);
+}
+.stat-item input {
+    width: 60px;
+    text-align: center;
+    background: #fffaf0;
+    border: 1px solid #d8c094;
+    border-radius: 30px;
+    padding: 0.3rem;
+    font-weight: bold;
+    font-size: 1rem;
+}
+.stat-mod, .stat-final {
+    font-size: 0.75rem;
+    margin-top: 4px;
+    color: #7a5a44;
+}
+.point-buy-info {
+    background: #e8dcc8;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+#pointsRemaining {
+    font-size: 1.4rem;
+    color: #2c5a2e;
+}
+.warning-msg {
+    color: #c44;
+    font-size: 0.8rem;
+    text-align: center;
+    margin: 0.5rem 0;
+    min-height: 2rem;
+}
+.mod-note {
+    font-size: 0.7rem;
+    color: #9b7a5a;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* 豁免 */
+.saves-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+}
+.save-item {
+    background: #f6efdf;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.save-item label {
+    font-weight: 600;
+    color: #5c3f28;
+}
+.save-item span {
+    font-weight: bold;
+    font-size: 1.1rem;
+    background: #fffaf0;
+    padding: 0.2rem 0.8rem;
+    border-radius: 30px;
+    border: 1px solid #d4bc94;
+    min-width: 50px;
+    text-align: center;
+}
+
+/* 技能折疊 */
+.skill-category {
+    margin-bottom: 0.5rem;
+    border: 1px solid #e2cfae;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.category-header {
+    background: #efe2d0;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.category-header:hover {
+    background: #e8d8c2;
+}
+.category-content {
+    padding: 0.5rem 1rem;
+    background: #fef9f0;
+    display: none;
+}
+.category-content.open {
+    display: block;
+}
+.skill-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid #efe0cc;
+}
+.skill-item:last-child {
+    border-bottom: none;
+}
+.skill-item label {
+    flex: 1;
+    font-size: 0.85rem;
+    color: #4a3520;
+}
+.skill-value {
+    font-weight: bold;
+    background: #f0e8da;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    min-width: 45px;
+    text-align: center;
+}
+.skill-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    accent-color: #bc8f6b;
+}
+
+/* 法術區 */
+.spell-info {
+    margin-bottom: 1rem;
+}
+.spell-slots {
+    background: #efe6d6;
+    border-radius: 16px;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+}
+.spell-category {
+    margin-bottom: 1rem;
+    border: 1px solid #e2cfae;
+    border-radius: 16px;
+    overflow: hidden;
+}
+.spell-category-header {
+    background: #efe2d0;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+.spell-category-content {
+    padding: 0.5rem;
+    background: #fef9f0;
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.spell-category-content.open {
+    display: block;
+}
+.spell-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #efe0cc;
+    font-size: 0.8rem;
+}
+.spell-item input {
+    margin-top: 0.1rem;
+}
+.spell-name {
+    font-weight: 600;
+    min-width: 100px;
+}
+.spell-desc {
+    color: #7a5a44;
+    flex: 1;
+}
+.selected-spells {
+    margin-top: 1rem;
+    background: #efe6d6;
+    border-radius: 16px;
+    padding: 0.5rem;
+}
+#selectedSpellsList {
+    font-size: 0.8rem;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+/* 商店 */
+.gold-display {
+    background: #e8dcc8;
+    border-radius: 30px;
+    padding: 0.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.shop-container {
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-bottom: 1rem;
+}
+.shop-category {
+    margin-bottom: 1rem;
+}
+.shop-category h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0;
+    color: #6b4c30;
+    border-left: 3px solid #bc8f6b;
+    padding-left: 0.5rem;
+}
+.shop-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed #e2cfae;
+    font-size: 0.85rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.shop-item-info {
+    flex: 2;
+    min-width: 120px;
+}
+.shop-item-name {
+    font-weight: 600;
+}
+.shop-item-desc {
+    font-size: 0.7rem;
+    color: #9b7a5a;
+}
+.shop-item-price {
+    font-weight: bold;
+    color: #4a2c1a;
+    min-width: 50px;
+    text-align: right;
+}
+.shop-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+.shop-item-controls button {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: #bc8f6b;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.shop-item-controls button:hover {
+    background: #9b6e4a;
+}
+.shop-item-controls span {
+    min-width: 25px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.shop-cart {
+    background: #efe6d6;
+    border-radius: 20px;
+    padding: 0.8rem;
+    margin-top: 1rem;
+}
+.cart-items {
+    min-height: 60px;
+    max-height: 120px;
+    overflow-y: auto;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid #dac29c;
+}
+.cart-total {
+    font-weight: bold;
+    text-align: right;
+    margin: 0.5rem 0;
+}
+.btn-confirm, .btn-clear, .btn-reset-shop {
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    margin-right: 0.5rem;
+    margin-top: 0.3rem;
+}
+.btn-confirm {
+    background: #2c5a2e;
+    color: white;
+}
+.btn-clear {
+    background: #c2a57a;
+    color: #2c1e12;
+}
+.btn-reset-shop {
+    background: #c44;
+    color: white;
+}
+.owned-items {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #9b7a5a;
+}
+.sell-btn {
+    background: #c44;
+    border: none;
+    border-radius: 15px;
+    padding: 0.1rem 0.5rem;
+    color: white;
+    cursor: pointer;
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+}
+.sell-btn:hover {
+    background: #a33;
+}
+
+.small-btn {
+    background: #d4bc94;
+    border: none;
+    border-radius: 30px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+.small-btn:hover {
+    background: #c2a57a;
+}
+
+/* 按鈕 */
+.action-area {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.btn-generate, .btn-reset {
+    border: none;
+    padding: 0.7rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-family: inherit;
+}
+.btn-generate {
+    background: #8b5a2b;
+    color: #ffefcf;
+    border-bottom: 3px solid #5a3a1a;
+}
+.btn-generate:hover {
+    background: #a5723e;
+    transform: scale(0.98);
+}
+.btn-reset {
+    background: #d9c2a7;
+    color: #4b311c;
+    border-bottom: 3px solid #b4916b;
+}
+.btn-reset:hover {
+    background: #c9ae8b;
+}
+
+/* 角色卡展示 */
+.result-section {
+    margin-top: 2rem;
+    background: #f7efdf;
+    border-radius: 38px;
+    padding: 1rem 1.5rem 1.8rem;
+    box-shadow: inset 0 0 0 1px #fff9ef, 0 10px 20px rgba(0,0,0,0.2);
+}
+.result-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #dac29c;
+    padding-bottom: 0.5rem;
+}
+.result-header h2 {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    color: #3e2a1c;
+}
+.copy-btn {
+    background: #bc9068;
+    border: none;
+    padding: 0.3rem 1rem;
+    border-radius: 60px;
+    font-weight: bold;
+    color: #2d1f12;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+.copy-btn:hover {
+    background: #d4a97c;
+}
+.character-card {
+    background: #fffcf4;
+    border-radius: 32px;
+    padding: 1.4rem 1.8rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    color: #2d241a;
+    font-size: 0.95rem;
+}
+.placeholder-message {
+    text-align: center;
+    padding: 2rem;
+    color: #9c8266;
+    font-style: italic;
+}
+.card-header {
+    text-align: center;
+    margin-bottom: 1.4rem;
+    border-bottom: 2px solid #e2cfae;
+    padding-bottom: 0.6rem;
+}
+.card-name {
+    font-size: 2rem;
+    font-weight: 800;
+    font-family: 'Georgia', serif;
+    color: #4e321d;
+}
+.card-sub {
+    font-size: 0.85rem;
+    color: #7a5b3e;
+}
+.card-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.8rem;
+    background: #efe6d6;
+    border-radius: 28px;
+    padding: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+.stat-block {
+    text-align: center;
+    background: #fff6ea;
+    border-radius: 40px;
+    padding: 5px;
+}
+.card-detail-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+.detail-col {
+    flex: 1;
+    background: #faf3e6;
+    border-radius: 24px;
+    padding: 0.6rem 1rem;
+}
+.detail-col p {
+    margin: 0.4rem 0;
+}
+.card-equip, .card-magic, .card-backstory {
+    background: #f6efdf;
+    border-radius: 24px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1rem;
+}
+.card-footer {
+    text-align: center;
+    font-size: 0.7rem;
+    margin-top: 1rem;
+    color: #b4946c;
+    border-top: 1px solid #e4cfae;
+    padding-top: 0.8rem;
+    font-style: italic;
+}
+
+@media (max-width: 800px) {
+    .container { padding: 1.2rem; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .saves-grid { grid-template-columns: 1fr; }
+    .card-name { font-size: 1.6rem; }
+}
+@media (max-width: 550px) {
+    .container { padding: 1rem; }
+    .card-panel { padding: 1rem; }
+    .btn-generate, .btn-reset { width: 100%; text-align: center; }
+    .shop-item { flex-direction: column; align-items: flex-start; }
+}
+.btn-roll-set {
+    background: #8b5a2b;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    width: 100%;
+    transition: 0.2s;
+}
+.btn-roll-set:hover {
+    background: #a5723e;
+    transform: scale(0.98);
+}
+.roll-set-container {
+    margin: 1rem 0;
+    text-align: center;
+}
+.roll-hint {
+    font-size: 0.7rem;
+    color: #9b7a5a;
+    display: block;
+    margin-top: 0.3rem;
+}
+.btn-roll-set {
+    background: #8b5a2b;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    width: 100%;
+    transition: 0.2s;
+}
+.btn-roll-set:hover {
+    background: #a5723e;
+    transform: scale(0.98);
+}
+.roll-set-container {
+    margin: 1rem 0;
+    text-align: center;
+}
+.roll-hint {
+    font-size: 0.7rem;
+    color: #9b7a5a;
+    display: block;
+    margin-top: 0.3rem;
+}
+.roll-set-result {
+    background: #efe2d0;
+    border-radius: 16px;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    text-align: center;
+    animation: fadeOut 3s ease forwards;
+}
+@keyframes fadeOut {
+    0% { opacity: 1; }
+    70% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+}
